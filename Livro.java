@@ -7,9 +7,10 @@ public class Livro {
     private boolean disponivel;
 
     public Livro(String titulo, String autor, String isbn){
-        this.titulo = titulo;
-        this.autor = autor;
-        this.isbn = isbn;
+        setTitulo(titulo);
+        setAutor(autor);
+        setIsbn(isbn);
+
         this.disponivel = true;
     }
 
@@ -17,7 +18,7 @@ public class Livro {
         return titulo;
     }
 
-    public String getAutor(){
+    public String getAutor() {
         return autor;
     }
 
@@ -30,14 +31,17 @@ public class Livro {
     }
 
     public void setTitulo(String titulo){
+        validarTexto(titulo, "Título");
         this.titulo = titulo;
     }
 
     public void setAutor(String autor){
+        validarTexto(autor, "Autor");
         this.autor = autor;
     }
 
     public void setIsbn(String isbn){
+        validarTexto(isbn, "ISBN");
         this.isbn = isbn;
     }
 
