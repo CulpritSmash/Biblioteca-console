@@ -6,12 +6,16 @@ import java.util.List;
 public class Usuario {
     private String nome;
     private String email;
+    private String senha;
     private List<Livro> livrosEmprestados;
 
-    public Usuario(String nome, String email){
+    public Usuario(String nome, String email, String senha){
         setNome(nome);
         setEmail(email);
+        validarTexto(senha, "Senha");
+        if(senha.trim().length() < 8) throw new IllegalArgumentException("A senha deve conter ao menos 8 caracteres");
 
+        this.senha = senha;
         this.livrosEmprestados = new ArrayList<>();
     }
 
@@ -21,6 +25,10 @@ public class Usuario {
 
     public String getEmail(){
         return email;
+    }
+
+    public String getSenha(){
+        return senha;
     }
 
     public List<Livro> getLivrosEmprestados(){
@@ -66,6 +74,20 @@ public class Usuario {
         }
 
         return true;
+    }
+
+    public void alterarSenha(String novaSenha){
+        validarTexto(novaSenha, "Senha");
+
+        if(novaSenha.strip().length() < 8){
+            throw new IllegalArgumentException("A senha deve conter pelo menos 8 caracteres");
+        }
+
+        if(novaSenha.equals(senha)){
+            throw new IllegalArgumentException("A nova senha não pode ser igual à anterior");
+        }
+
+        senha = novaSenha;
     }
 
 }
