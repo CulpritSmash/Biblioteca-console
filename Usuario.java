@@ -13,7 +13,7 @@ public class Usuario {
         setNome(nome);
         setEmail(email);
         validarTexto(senha, "Senha");
-        if(senha.trim().length() < 8) throw new IllegalArgumentException("A senha deve conter ao menos 8 caracteres");
+        if(senha.strip().length() < 8) throw new IllegalArgumentException("A senha deve conter ao menos 8 caracteres");
 
         this.senha = senha;
         this.livrosEmprestados = new ArrayList<>();

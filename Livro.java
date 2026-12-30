@@ -1,16 +1,18 @@
 package biblioteca;
 
 public class Livro {
-    private String titulo;
-    private String autor;
-    private String isbn;
+    private final String titulo;
+    private final String autor;
+    private final String isbn;
     private boolean disponivel;
 
     public Livro(String titulo, String autor, String isbn){
-        setTitulo(titulo);
-        setAutor(autor);
-        setIsbn(isbn);
+        validarTexto(titulo, "Título");
+        validarTexto(autor, "Autor");
 
+        this.titulo = titulo;
+        this.autor = autor;
+        this.isbn = isbn;
         this.disponivel = true;
     }
 
@@ -28,21 +30,6 @@ public class Livro {
 
     public boolean isDisponivel(){
         return disponivel;
-    }
-
-    public void setTitulo(String titulo){
-        validarTexto(titulo, "Título");
-        this.titulo = titulo;
-    }
-
-    public void setAutor(String autor){
-        validarTexto(autor, "Autor");
-        this.autor = autor;
-    }
-
-    public void setIsbn(String isbn){
-        validarTexto(isbn, "ISBN");
-        this.isbn = isbn;
     }
 
     public boolean emprestarLivro(){
