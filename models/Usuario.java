@@ -1,4 +1,4 @@
-package biblioteca.usuario;
+package biblioteca.models;
 
 public class Usuario {
     private String nome;

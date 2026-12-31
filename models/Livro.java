@@ -1,4 +1,4 @@
-package biblioteca.livro;
+package biblioteca.models;
 
 public class Livro {
     private final String titulo;
