@@ -11,7 +11,7 @@ public class Emprestimo {
     private final Usuario usuarioDevedor;
     private final Livro livroEmprestado;
     private final Integer id;
-    private static int contadorId = 1;
+    private static Integer contadorId = 1;
 
     public Emprestimo(Usuario usuarioDevedor, Livro livroEmprestado){
         this.usuarioDevedor = Objects.requireNonNull(usuarioDevedor, "O empréstimo deve possuir um usuário não null.");
@@ -22,5 +22,17 @@ public class Emprestimo {
         this.id = contadorId;
 
         contadorId++;
+    }
+
+    public Usuario getUsuarioDevedor(){
+        return usuarioDevedor;
+    }
+
+    public Livro getLivroEmprestado(){
+        return livroEmprestado;
+    }
+
+    public boolean isAtivo(){
+        return dataDeDevolucao == null;
     }
 }
