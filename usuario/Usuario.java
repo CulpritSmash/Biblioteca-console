@@ -1,7 +1,4 @@
-package biblioteca;
-
-import java.util.ArrayList;
-import java.util.List;
+package biblioteca.usuario;
 
 public class Usuario {
     private String nome;

@@ -1,4 +1,7 @@
-package biblioteca;
+package biblioteca.emprestimo;
+import biblioteca.livro.Livro;
+import biblioteca.usuario.Usuario;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
